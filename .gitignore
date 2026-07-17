@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.sanity/
+*.log
+
+# Env & secrets — НЕ коммитить
+.env
+.env.*
+!.env.example
