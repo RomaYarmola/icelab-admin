@@ -67,11 +67,13 @@ async function run() {
   console.log('Завантаження зображень…')
   for (const f of [...DRY_GALLERY, 'box.png', 'ice-box.png']) await uploadImage(f)
 
-  // Категорії
+  // Категорії — усі три мають відповідати frontend (lib/categories.js).
   const catDry = {_id: 'category-dry-ice', _type: 'category', key: 'dry-ice', title: {_type: 'localeString', uk: 'Сухий лід', ru: 'Сухой лёд'}}
-  const catBox = {_id: 'category-ice-box', _type: 'category', key: 'ice-box', title: {_type: 'localeString', uk: 'Бокси', ru: 'Боксы'}}
+  const catBox = {_id: 'category-ice-box', _type: 'category', key: 'ice-box', title: {_type: 'localeString', uk: 'Термобокси для льоду', ru: 'Термобоксы для льда'}}
+  const catFood = {_id: 'category-food-ice', _type: 'category', key: 'food-ice', title: {_type: 'localeString', uk: 'Харчовий лід', ru: 'Пищевой лёд'}}
   await client.createOrReplace(catDry)
   await client.createOrReplace(catBox)
+  await client.createOrReplace(catFood)
 
   // Price Settings (singleton) — поточні константи сайту.
   await client.createOrReplace({
