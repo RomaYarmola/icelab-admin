@@ -45,10 +45,15 @@ const ARTICLES = [
   {slug: 'granuly-suhogo-lodu-3-16-19-mm', file: '3-granuly-suhogo-lodu-3-16-19-mm', publishedAt: '2026-07-06T09:00:00Z', cover: 'a3-cover.jpg', inline: ['a3-inline.jpg']},
   {slug: 'krioblasting-ochyshchennia-suhym-lodom', file: '4-krioblasting-ochyshchennia-suhym-lodom', publishedAt: '2026-07-10T09:00:00Z', cover: 'a4-cover.jpg', inline: ['a4-inline.jpg']},
   {slug: 'yak-vyroblyayut-suhyi-lid', file: '5-yak-vyroblyayut-suhyi-lid', publishedAt: '2026-07-14T09:00:00Z', cover: 'a5-cover.jpg', inline: ['a5-inline.jpg']},
+  {slug: 'co2lab-povnyi-cykl-co2', file: '6-co2lab-povnyi-cykl-co2', publishedAt: '2026-07-18T09:00:00Z', cover: 'a6-cover.webp', inline: ['a6-inline1.webp', 'a6-inline2.webp']},
 ]
 const BLOG_SLUGS = new Set(ARTICLES.map((a) => a.slug))
 // Старі пости, які треба видалити (замінені новими slug/контентом).
 const OLD_SLUGS = ['yak-zberigaty-sukhyi-lid', 'granuly-suhogo-lodu-3-8-16-mm']
+// Опційно опублікувати лише одну статтю, не чіпаючи інші й не видаляючи OLD_SLUGS:
+//   node publish-blog.mjs --only=<slug>
+const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1] || null
+const RUN = ONLY ? ARTICLES.filter((a) => a.slug === ONLY) : ARTICLES
 
 const idFor = (slug) => `blogPost-${slug}`
 const key = () => Math.random().toString(36).slice(2, 11)
@@ -198,7 +203,7 @@ async function run() {
   const docs = []
   const report = []
 
-  for (const art of ARTICLES) {
+  for (const art of RUN) {
     const uk = parseFile(path.join(UK_DIR, art.file + '.md'))
     const ru = parseFile(path.join(RU_DIR, art.file + '.md'))
 
@@ -253,8 +258,8 @@ async function run() {
     await tx.commit()
     console.log(`✓ Опубліковано ${docs.length} статей`)
 
-    // Видалити старі пости (замінені).
-    for (const s of OLD_SLUGS) {
+    // Видалити старі пости (замінені). При --only не чіпаємо інші документи.
+    if (!ONLY) for (const s of OLD_SLUGS) {
       if (BLOG_SLUGS.has(s)) continue
       const oldId = await client.fetch('*[_type=="blogPost" && slug.current==$s][0]._id', {s})
       if (oldId) {
