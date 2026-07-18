@@ -42,12 +42,13 @@ const DRY = !token
 const ARTICLES = [
   {slug: 'skilky-suhogo-lodu-potribno', file: '1-skilky-suhogo-lodu-potribno', publishedAt: '2026-06-28T09:00:00Z', cover: 'a1-cover.jpg', inline: ['a1-inline.jpg']},
   {slug: 'yak-zberigaty-ta-perevozyty-suhyi-lid', file: '2-yak-zberigaty-ta-perevozyty-suhyi-lid', publishedAt: '2026-07-02T09:00:00Z', cover: 'a2-cover.jpg', inline: ['a2-inline.jpg']},
-  {slug: 'granuly-suhogo-lodu-3-8-16-mm', file: '3-granuly-suhogo-lodu-3-8-16-mm', publishedAt: '2026-07-06T09:00:00Z', cover: 'a3-cover.jpg', inline: ['a3-inline.jpg']},
+  {slug: 'granuly-suhogo-lodu-3-16-19-mm', file: '3-granuly-suhogo-lodu-3-16-19-mm', publishedAt: '2026-07-06T09:00:00Z', cover: 'a3-cover.jpg', inline: ['a3-inline.jpg']},
   {slug: 'krioblasting-ochyshchennia-suhym-lodom', file: '4-krioblasting-ochyshchennia-suhym-lodom', publishedAt: '2026-07-10T09:00:00Z', cover: 'a4-cover.jpg', inline: ['a4-inline.jpg']},
   {slug: 'yak-vyroblyayut-suhyi-lid', file: '5-yak-vyroblyayut-suhyi-lid', publishedAt: '2026-07-14T09:00:00Z', cover: 'a5-cover.jpg', inline: ['a5-inline.jpg']},
 ]
 const BLOG_SLUGS = new Set(ARTICLES.map((a) => a.slug))
-const OLD_SLUG = 'yak-zberigaty-sukhyi-lid' // старий чернетковий пост — видалити
+// Старі пости, які треба видалити (замінені новими slug/контентом).
+const OLD_SLUGS = ['yak-zberigaty-sukhyi-lid', 'granuly-suhogo-lodu-3-8-16-mm']
 
 const idFor = (slug) => `blogPost-${slug}`
 const key = () => Math.random().toString(36).slice(2, 11)
@@ -252,11 +253,14 @@ async function run() {
     await tx.commit()
     console.log(`✓ Опубліковано ${docs.length} статей`)
 
-    // Видалити старий дубль про зберігання.
-    const oldId = await client.fetch('*[_type=="blogPost" && slug.current==$s][0]._id', {s: OLD_SLUG})
-    if (oldId && !BLOG_SLUGS.has(OLD_SLUG)) {
-      await client.delete(oldId)
-      console.log(`🗑  видалено старий пост: ${oldId}`)
+    // Видалити старі пости (замінені).
+    for (const s of OLD_SLUGS) {
+      if (BLOG_SLUGS.has(s)) continue
+      const oldId = await client.fetch('*[_type=="blogPost" && slug.current==$s][0]._id', {s})
+      if (oldId) {
+        await client.delete(oldId)
+        console.log(`🗑  видалено старий пост: ${oldId}`)
+      }
     }
   }
 
