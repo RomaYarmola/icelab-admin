@@ -89,6 +89,14 @@ export default defineType({
       fieldset: 'params',
       initialValue: 0,
     }),
+    defineField({
+      name: 'badge',
+      title: 'Плашка (промо-мітка)',
+      type: 'localeString',
+      fieldset: 'params',
+      description:
+        'Коротка кольорова мітка на картці товару: напр. «Зручно», «Хіт», «Новинка», «Готовий набір». Порожньо — без мітки.',
+    }),
 
     // Ціна
     defineField({

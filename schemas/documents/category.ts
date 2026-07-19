@@ -24,6 +24,7 @@ export default defineType({
           {title: 'Бокс для льоду', value: 'ice-box'},
           {title: 'Харчовий лід', value: 'food-ice'},
           {title: 'Чистка сухим льодом (обладнання)', value: 'krioblasting'},
+          {title: 'Коробки з сухим льодом (набори)', value: 'dry-ice-box'},
         ],
       },
       validation: (Rule) => Rule.required(),
