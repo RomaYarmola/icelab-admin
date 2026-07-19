@@ -46,6 +46,7 @@ const ARTICLES = [
   {slug: 'krioblasting-ochyshchennia-suhym-lodom', file: '4-krioblasting-ochyshchennia-suhym-lodom', publishedAt: '2026-07-10T09:00:00Z', cover: 'a4-cover.jpg', inline: ['a4-inline.jpg']},
   {slug: 'yak-vyroblyayut-suhyi-lid', file: '5-yak-vyroblyayut-suhyi-lid', publishedAt: '2026-07-14T09:00:00Z', cover: 'a5-cover.jpg', inline: ['a5-inline.jpg']},
   {slug: 'co2lab-povnyi-cykl-co2', file: '6-co2lab-povnyi-cykl-co2', publishedAt: '2026-07-18T09:00:00Z', cover: 'a6-cover.webp', inline: ['a6-inline1.webp', 'a6-inline2.webp']},
+  {slug: 'yak-obraty-aparat-dlia-chystky-suhym-lodom', file: '7-yak-obraty-aparat-dlia-chystky-suhym-lodom', publishedAt: '2026-07-19T09:00:00Z', cover: 'a7-cover.webp', inline: ['a7-inline1.webp', 'a7-inline2.webp']},
 ]
 const BLOG_SLUGS = new Set(ARTICLES.map((a) => a.slug))
 // Старі пости, які треба видалити (замінені новими slug/контентом).

@@ -17,12 +17,13 @@ export default defineType({
       name: 'key',
       title: 'Ключ',
       type: 'string',
-      description: 'Машинний ключ для логіки цін: dry-ice, ice-box, food-ice.',
+      description: 'Машинний ключ для логіки цін: dry-ice, ice-box, food-ice, krioblasting.',
       options: {
         list: [
           {title: 'Сухий лід', value: 'dry-ice'},
           {title: 'Бокс для льоду', value: 'ice-box'},
           {title: 'Харчовий лід', value: 'food-ice'},
+          {title: 'Чистка сухим льодом (обладнання)', value: 'krioblasting'},
         ],
       },
       validation: (Rule) => Rule.required(),
