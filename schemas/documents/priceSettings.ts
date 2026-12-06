@@ -84,6 +84,37 @@ export default defineType({
         }),
       ],
     }),
+
+    // Оренда термобокса (з 23.11.2026): оренда + застава за кожен бокс.
+    // Сайт сам додає бокси в кошик під вагу льоду, типово — в оренду.
+    defineField({
+      name: 'boxRental',
+      title: 'Оренда термобокса',
+      type: 'object',
+      description:
+        'Ціна за один бокс будь-якого розміру. Заставу повертаємо, коли бокс повертається. Доставку бокса в обидва боки оплачує покупець.',
+      fields: [
+        {name: 'rent', title: 'Оренда (грн)', type: 'number', initialValue: 200},
+        {name: 'deposit', title: 'Застава (грн)', type: 'number', initialValue: 300},
+      ],
+    }),
+
+    // Опт за договором — у кошику не рахується, лише показується на сайті.
+    defineField({
+      name: 'wholesale',
+      title: 'Опт за договором',
+      type: 'object',
+      description: 'Показується на сайті як «від … грн/кг при закупівлях від … т на місяць».',
+      fields: [
+        {name: 'price', title: 'Ціна від (грн/кг)', type: 'number', initialValue: 60},
+        {
+          name: 'minMonthlyKg',
+          title: 'Мінімальний обсяг на місяць (кг)',
+          type: 'number',
+          initialValue: 1000,
+        },
+      ],
+    }),
   ],
   preview: {
     prepare() {
